@@ -84,6 +84,9 @@ Where @object@ is the name of a data class (i.e. @job@ or @source@) and @format@
 
 * @json@ — return the page of results as a JSON object
 * @html@ — return the page of results as an HTML @<tbody>@ fragment
+* @csv@ — return the page of results as a comma separated values spreadsheet
+* @tab@ - return the page of results as a tab separated values spreadsheet
+* @pdf@ - return the page of results as a PDF
 
 h5. Global Arguments
 
