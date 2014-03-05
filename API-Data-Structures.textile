@@ -1,0 +1,60 @@
+This document outlines the data structures in use by the Rita platform, notably for use and interoperability with the published API.  The terms "record" and "object" may be used interchangeably.
+
+h2. Datatypes
+
+The following basic data types will be present in returned serialized data:
+
+* *Strings* represent basic text storage.  All text should be UTF-8 Unicode encoded as per the JSON standard and unless otherwise specified has no particular limit on length.  Record IDs are handled as strings, however the string representation "encodes a substantial amount of information":http://docs.mongodb.org/manual/reference/object-id/ including record creation time.
+* *Booleans* are as expected.
+* *Integers* are relatively rare in the current data structures, but expect this type to be used for record/page counts and things of that sort.  Note that due to a restriction in ECMAScript/JavaScript/JSON, integers have 54-bit precision.
+* *Double precision floating point*, this is the returned format for any number containing a decimal.
+* *Lists*, also called arrays; see the relevant field definition for expected contents.
+* *Mappings*, also called bare objects, dictionaries, associative arrays, hash tables, or key-value data.  As per lists please see the relevant field definition for expected structure.  Each top level object is represented by a mapping of fields to values, but will often contain nested mappings.
+
+h3. Complex Datatypes
+
+* *Date/time data*, all date/times are stored internally in UTC: GMT which does not participate in daylight savings.  In returned data date/times are encoded as a simple string of the @strftime@ format: @%Y-%m-%d %H:%M:%S@
+* *Translated strings* are stored as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.
+* *References* to other records are stored as a string ObjectID, as per @id@ fields.
+
+h2. Company
+
+Company objects can represent isolated organizations as well as trees of companies with their divisional structure.  Company objects may also store per-source configuration settings as well as per-source tracking codes.
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string |=. n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @name@ | translated | *yes* | yes | The name of the organization. |
+| @parent@ | reference | no | *no* | The ID of the parent organization.  Currently only Rita support staff can associate companies in this way. |
+| @enabled@ | boolean | n/a | yes | Allow this organization to be shown and selected in non-checkout drop-down lists, i.e. when a user is creating a new job record.  *Default:* True |
+| @invoiceable@ | boolean | n/a | yes | Allow this organization to be shown and selected for invoicing during checkout. |
+| @address@ | mapping | no | yes | Physical address of this organization.  See the "Addresses" item under the "Embedded Structures" heading for details. |
+| @creator@ | reference | no | *no* | An ObjectID string representing the user account that is the "owner" of this record, i.e. the "principal contact".  Rita support staff are the only ones that can re-assign the principal contact.  *Default:* the active user during record creation. |
+| @contact@ | mapping | no | yes | Information specific to the principal contact that is publicly visible.  See the "Contacts" item under the "Embedded Structures" heading for details. |
+| @invoice@ | list | no | yes | A list of strings representing e-mail addresses to forward invoices to.  Note that the active user will receive a copy of an order automatically and additional addresses can be specified during checkout. |
+| @site@ | string | no | yes | The primary landing page URL for the organization. |
+| @principal_reviewer@ | boolean | no | yes | Always have the principal contact (record owner) review orders prior to submission.  *Default:* False |
+| @settings@ | mapping | no | yes | A mapping of source ObjectIDs to a sub-mapping of arbitrary key/value string data to associate with the source.  Used to store data like Jobboom company IDs. |
+| @tracking@ | mapping | no | yes | A mapping of source ObjectIDs to a sub-mapping of arbitrary key/value string data to add to the query string of a job's URL on a per-source basis. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+h2. Embedded Structures
+
+All fields are strings, none are required.
+
+h3. Addresses
+
+|_. Name |_. Description |
+| @address@ | The address lines; may contain UNIX newline (@\n@) separation if the physical address includes multiple lines. |
+| @city@ | City name. |
+| @region@ | Province/state name or abbreviation. |
+| @country@ | Country name. |
+| @postal@ | Postal or ZIP code. |
+
+
+h3. Contacts
+
+|_. Name |_. Description |
+| @name@ | The contact's full name.  *Maximum length:* 128 bytes. |
+| @title@ | The contact's job title, i.e. "Head of Recruitment".  *Maximum length:* 128 bytes. |
+| @phone@ | The contact's phone number.  *Maximum length:* 64 bytes. |
+| @email@ | If assigned must be a valid e-mail address. |
