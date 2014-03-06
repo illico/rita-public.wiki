@@ -40,10 +40,6 @@ Company objects can represent isolated organizations as well as trees of compani
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
 
 
-|_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-
-
 h3. User
 
 |_. Name |_. Type |_. Required |_. Editable |_. Description |
