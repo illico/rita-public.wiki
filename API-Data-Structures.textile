@@ -17,12 +17,14 @@ h3. Complex Datatypes
 * *Translated strings* are stored as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.
 * *References* to other records are stored as a string ObjectID, as per @id@ fields.
 
-h2. Company
+h2. Record Structures
+
+h3. Company
 
 Company objects can represent isolated organizations as well as trees of companies with their divisional structure.  Company objects may also store per-source configuration settings as well as per-source tracking codes.
 
 |_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string |=. n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
 | @name@ | translated | *yes* | yes | The name of the organization. |
 | @parent@ | reference | no | *no* | The ID of the parent organization.  Currently only Rita support staff can associate companies in this way. |
 | @enabled@ | boolean | n/a | yes | Allow this organization to be shown and selected in non-checkout drop-down lists, i.e. when a user is creating a new job record.  *Default:* True |
@@ -36,6 +38,29 @@ Company objects can represent isolated organizations as well as trees of compani
 | @settings@ | mapping | no | yes | A mapping of source ObjectIDs to a sub-mapping of arbitrary key/value string data to associate with the source.  Used to store data like Jobboom company IDs. |
 | @tracking@ | mapping | no | yes | A mapping of source ObjectIDs to a sub-mapping of arbitrary key/value string data to add to the query string of a job's URL on a per-source basis. |
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+
+
+h3. User
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @username@ | string | *yes* | *no* | The user's username; may only contain upper- or lower-case letters, underscores, periods, and hyphens. |
+| @email@ | string | *yes* | yes | The user's e-mail address. |
+| @password@ | string | no | yes | The password for the user.  *Note:* this field is write-only; it will never be returned in serialized data. |
+| @otp@ | list | no | yes | A list of strings representing Yubikey OTP identities; used for enhanced security. |
+| @language@ | string | no | yes | The user's preferred language code, i.e. "en", "fr", etc. |
+| @title@ | string | no | yes | The user's job title. |
+| @company@ | string | no | yes | The name of the company the user works for. |
+| @address@ | mapping | no | yes | Physical address of this user.  See the "Addresses" item under the "Embedded Structures" heading for details. |
+| @phone@ | string | no | yes | The user's phone number. |
+| @fax@ | string | no | yes | The user's fax number. |
+| @site@ | string | no | yes | The user's website address.  If defined, must be a valid URL. |
+| @companies@ | list | no | no | A list of string ObjectIDs representing the companies this user has been granted access to. |
+
 
 h2. Embedded Structures
 
