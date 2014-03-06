@@ -58,6 +58,65 @@ h3. User
 | @companies@ | list | no | no | A list of string ObjectIDs representing the companies this user has been granted access to. |
 
 
+h3. Invoice
+
+No value of an invoice is editable.  Invoice records are generated for you.
+
+|_. Name |_. Type |_. Description |
+| @id@ | string | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @company@ | reference | A string ObjectID referencing the invoiced company. |
+| @creator@ | reference | A string ObjectId referencing the user who placed the order. |
+| @reviewers@ | list | A list of string e-mail addresses who are e-mailed to confirm the order. |
+| @cc@ | list | A list of string e-mail addresses who are sent a copy of the final invoice upon approval by Illico staff. |
+| @items@ | list | A list of mappings representing individual line items.  See below. |
+| @total@ | float | The total value of the invoice. |
+| @state@ | string | The state of the invoice.  A three-letter code, see below for the possible values. |
+
+
+h4. Line Items
+
+The mapping structure will vary from line item to line item.  All line item mappings may contain the following values:
+
+|_. Name |_. Type |_. Description |
+| @kind@ | string | Always present.  Identifies the type of line item being serialized. |
+| @taxable@ | boolean |  |
+| @price@ | float |  |
+| @note@ | string | A textual description of the line item; generally the name of the applied package.  |
+| @discount@ | reference | A string ObjectID reference to a Package that was used during order processing. |
+
+Specific line item types may specify additional values.
+
+|_. Kind |_. Name |_. Type |_. Description |
+| job | @job@ | reference | A string ObjectID reference to the Job that was distributed. |
+| supplier | @supplier@ | reference | A string ObjectID reference to a Supplier (source) being used for distribution. |
+| supplier | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the supplier. |
+| service | @service@ | reference | A string ObjectID reference to a Service that was selected during checkout.  I.e. translation services. |
+| service | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the service. |
+| charge | @label@ | string | The name of a fixed charge. |
+| charge | @rate@ | float | If present, the percentage rate of a fixed charge. |
+| tax | @tax@ | string | The name and governmental registration information for a tax applied to the order. |
+| tax | @rate@ | float | The percentage rate of the tax. |
+
+
+h4. States
+
+An invoice may be in one of the following states:
+
+* @inc@ - incomplete; the order has yet to be reviewed by a reviewer.  If no reviewers are specified invoices skip this step and automatically proceed to the next step.
+* @pen@ - pending; the order has been submitted without reviewers or the reviewers have approved the order.  The order is now waiting for Illico staff to approve before continuing.
+* @acc@ - accepted; transitioning to this state will send the invoice e-mails and e-mails to distributors related to the order.
+* @com@ - complete; distribution has been completed.
+* @pai@ - paid; currently unused.  For future development of online payment processing.
+* @voi@ - void; the order has been voided by Illico staff.
+* @nul@ - hidden; the order has been voided and hidden by Illico staff.  This usually represents an order that required modification before being further processed.
+
+
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @title@ | string | no | yes |  |
+
+
 h2. Embedded Structures
 
 All fields are strings, none are required.
