@@ -14,7 +14,7 @@ The following basic data types will be present in returned serialized data:
 h3. Complex Datatypes
 
 * *Date/time data*, all date/times are stored internally in UTC: GMT which does not participate in daylight savings.  In returned data date/times are encoded as a simple string of the @strftime@ format: @%Y-%m-%d %H:%M:%S@
-* *Translated strings* are stored as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.
+* *Translated strings* are stored as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.  It is critical that if a language is missing that it is populated by duplicating a language value that has been specified.  E.g. if the job is only in French, the English text should be a copy of the French text.
 * *References* to other records are stored as a string ObjectID, as per @id@ fields.
 
 h2. Record Structures
@@ -56,9 +56,12 @@ h3. User
 | @fax@ | string | no | yes | The user's fax number. |
 | @site@ | string | no | yes | The user's website address.  If defined, must be a valid URL. |
 | @companies@ | list | no | no | A list of string ObjectIDs representing the companies this user has been granted access to. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
 
 
 h3. Invoice
+
+Invoice objects are immutable; the @state@ value is the only one that can change, and it only changes in response to user action (order review) or Illico staff actions (acceptance, completion, etc.)
 
 No value of an invoice is editable.  Invoice records are generated for you.
 
@@ -71,6 +74,7 @@ No value of an invoice is editable.  Invoice records are generated for you.
 | @items@ | list | A list of mappings representing individual line items.  See below. |
 | @total@ | float | The total value of the invoice. |
 | @state@ | string | The state of the invoice.  A three-letter code, see below for the possible values. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
 
 
 h4. Line Items
@@ -79,8 +83,8 @@ The mapping structure will vary from line item to line item.  All line item mapp
 
 |_. Name |_. Type |_. Description |
 | @kind@ | string | Always present.  Identifies the type of line item being serialized. |
-| @taxable@ | boolean |  |
-| @price@ | float |  |
+| @taxable@ | boolean | Does this line item contribute towards taxation? |
+| @price@ | float | The value of the line item. |
 | @note@ | string | A textual description of the line item; generally the name of the applied package.  |
 | @discount@ | reference | A string ObjectID reference to a Package that was used during order processing. |
 
@@ -97,7 +101,6 @@ Specific line item types may specify additional values.
 | tax | @tax@ | string | The name and governmental registration information for a tax applied to the order. |
 | tax | @rate@ | float | The percentage rate of the tax. |
 
-
 h4. States
 
 An invoice may be in one of the following states:
@@ -111,10 +114,35 @@ An invoice may be in one of the following states:
 * @nul@ - hidden; the order has been voided and hidden by Illico staff.  This usually represents an order that required modification before being further processed.
 
 
+h3. Job
+
+Job records may be modified at any time without effecting previous orders.  Changes are only _effective_ upon subsequent job distribution.
 
 |_. Name |_. Type |_. Required |_. Editable |_. Description |
 | @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @title@ | string | no | yes |  |
+| @reference@ | string | no | yes | A reference value provided by an ATS.  Used only for organization by users. |
+| @title@ | translated | *yes* | yes | The title of the job. As a minimum *both* English and French text must be supplied, even if one is simply a copy of the other. |
+| @description@ | translated | no | yes | The text of the job offer.  Supports Textile formatting: use asterisks for bullet points, asterisks around text for bold, etc. in addition to supporting HTML. |
+| @company@ | reference | *yes* | yes | A string ObjectID referencing the company the position is for.  Unrelated to invoicing. |
+| @creator@ | reference | no | yes | A string ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
+| @address@ | mapping | no | yes | Physical address of this user.  See the "Addresses" item under the "Embedded Structures" heading for details. |
+| @role@ | string | no | yes | The role the job offer represents.  A short string lookup field, see below for possible values. |
+| @site@ | translated | *yes* | yes | Per-language URLs to direct users to when looking for more details or to apply.  As per the title, both English and French values *must* be present. |
+| @postings@ | mapping | no | *no* | A mapping of date strings to a list of references to sources the job was distributed to at that time. |
+| @published@ | datetime | no | yes | The date after which the Job will become available for selection and distribution. |
+| @retracted@ | datetime | no | yes | The date after which the Job is no longer available for selection or distribution. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+h4. Roles
+
+The role of a job may be one of the following values:
+
+* @pp@ - Permanent, Part-Time
+* @tp@ - Temporary, Part-Time
+* @pf@ - Permanent, Full-Time
+* @tf@ - Temporary, Full-Time
+* @s@ - Seasonal
+* @i@ - Internship
 
 
 h2. Embedded Structures
