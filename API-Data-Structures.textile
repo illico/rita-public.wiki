@@ -125,7 +125,7 @@ Job records may be modified at any time without effecting previous orders.  Chan
 | @description@ | translated | no | yes | The text of the job offer.  Supports Textile formatting: use asterisks for bullet points, asterisks around text for bold, etc. in addition to supporting HTML. |
 | @company@ | reference | *yes* | yes | A string ObjectID referencing the company the position is for.  Unrelated to invoicing. |
 | @creator@ | reference | no | yes | A string ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
-| @address@ | mapping | no | yes | Physical address of this user.  See the "Addresses" item under the "Embedded Structures" heading for details. |
+| @address@ | mapping | no | yes | Physical address of the location for this job. |
 | @role@ | string | no | yes | The role the job offer represents.  A short string lookup field, see below for possible values. |
 | @site@ | translated | *yes* | yes | Per-language URLs to direct users to when looking for more details or to apply.  As per the title, both English and French values *must* be present. |
 | @postings@ | mapping | no | *no* | A mapping of date strings to a list of references to sources the job was distributed to at that time. |
