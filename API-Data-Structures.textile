@@ -74,7 +74,7 @@ No value of an invoice is editable.  Invoice records are generated for you.
 | @items@ | list | A list of mappings representing individual line items.  See below. |
 | @total@ | float | The total value of the invoice. |
 | @state@ | string | The state of the invoice.  A three-letter code, see below for the possible values. |
-| @modified@ | datetime | no | *no* | The last modification date for this record. |
+| @modified@ | datetime | The last modification date for this record. |
 
 
 h4. Line Items
