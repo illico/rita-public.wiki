@@ -91,15 +91,15 @@ The mapping structure will vary from line item to line item.  All line item mapp
 Specific line item types may specify additional values.
 
 |_. Kind |_. Name |_. Type |_. Description |
-| job | @job@ | reference | A string ObjectID reference to the Job that was distributed. |
-| supplier | @supplier@ | reference | A string ObjectID reference to a Supplier (source) being used for distribution. |
-| supplier | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the supplier. |
-| service | @service@ | reference | A string ObjectID reference to a Service that was selected during checkout.  I.e. translation services. |
-| service | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the service. |
-| charge | @label@ | string | The name of a fixed charge. |
-| charge | @rate@ | float | If present, the percentage rate of a fixed charge. |
-| tax | @tax@ | string | The name and governmental registration information for a tax applied to the order. |
-| tax | @rate@ | float | The percentage rate of the tax. |
+| @job@ | @job@ | reference | A string ObjectID reference to the Job that was distributed. |
+| @supplier@ | @supplier@ | reference | A string ObjectID reference to a Supplier (source) being used for distribution. |
+| @supplier@ | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the supplier. |
+| @service@ | @service@ | reference | A string ObjectID reference to a Service that was selected during checkout.  I.e. translation services. |
+| @service@ | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the service. |
+| @charge@ | @label@ | string | The name of a fixed charge. |
+| @charge@ | @rate@ | float | If present, the percentage rate of a fixed charge. |
+| @tax@ | @tax@ | string | The name and governmental registration information for a tax applied to the order. |
+| @tax@ | @rate@ | float | The percentage rate of the tax. |
 
 h4. States
 
