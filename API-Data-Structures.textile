@@ -145,6 +145,87 @@ The role of a job may be one of the following values:
 * @i@ - Internship
 
 
+h3. Package
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @title@ | translated | *yes* | yes | The title of this discount package. |
+| @description@ | translated | no | yes | A longer form description for the package. |
+| @notes@ | string | no | yes | Arbitrary staff notes for the given package. |
+| @allowed@ | list | no | yes | A list of references to Company objects; the companies (or divisions) this package applies to. |
+| @supplier@ | list | no | yes | A list of references to Supplier objects; the suppliers this package applies to. |
+| @kind@ | string | no | yes | One of @m@ for money/dollar value, @u@ for uses, @d@ for days of distribution, or @l@ for unlimited uses. |
+| @amount@ | float | no | yes | The dollar value, uses, or number of days of distribution remaining in the package's balance. |
+| @discount@ | float | no | yes | Dollar value or percentage adjustment.  See @discount_kind@ to determine type. |
+| @discount_kind@ | float | no | yes | One of @-@ for dollar value discount, @%@ for percentage discount, or @=@ for explicitly set price. |
+| @published@ | datetime | no | yes | The date this discount becomes active. |
+| @retracted@ | datetime | no | yes | The date this discount expires. |
+| @creator@ | reference | n/a | *no* | The user who created this discount object. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+
+h3. Supplier (Source)
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
+| @name@ | translated | *yes* | yes | The name of the source. |
+| @description@ | translated | no | yes | A longer form description for the source; automatically split on the first paragraph for listings. |
+| @site@ | string | no | yes | A URL representing the source's primary website. |
+| @tags@ | list | no | yes | A list of strings that are used to assist in quick searches. |
+| @locations@ | list | no | yes | A list of location references. |
+| @kind@ | int | no | yes | The primary type of supplier.  See below for possible values. |
+| @categories@ | list | no | yes | A list of category integers for the supplier.  See below for possible values. |
+| @price@ | float | no | yes | The price when choosing this supplier for distribution. |
+| @fee@ | boolean | no | yes | Does this supplier have a typing fee? |
+| @destination@ | list | no | yes | A list of strings representing the e-mail addresses to forward distribution requests to when an order is accepted. |
+| @dayas@ | int | no | yes | The number of days the posting will be active. |
+| @published@ | datetime | no | yes | The date this discount becomes active. |
+| @retracted@ | datetime | no | yes | The date this discount expires. |
+| @creator@ | reference | n/a | *no* | The user who created this discount object. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+h4. Types
+
+|_. ID |_. Label |
+| 0 | General |
+| 1 | Specialized |
+| 2 | Professional Association |
+| 3 | University |
+| 4 | Other Services |
+| 5 | Equal Opportunity Sites |
+| 6 | Social Media |
+| 7 | Pay-Per-Click |
+| 8 | Print |
+
+h4. Categories
+
+|_. ID |_. Label |
+| 0 | Procurement / Logistics / Purchasing |
+| 1 | Art and Culture |
+| 2 | Quality Control / Continuous Improvement |
+| 3 | Insurance |
+| 4 | Communication |
+| 5 | Construction / Operations / Handling |
+| 6 | Law |
+| 7 | Education |
+| 8 | Environmental |
+| 9 | Management |
+| 10 | Finance and Accounting |
+| 11 | Engineering |
+| 12 | Marketing |
+| 13 | Trades |
+| 14 | Pharmaceutical |
+| 15 | Human Resources |
+| 16 | Tourism / Hotel / Restaurant Services |
+| 17 | Health and Social Services |
+| 18 | Sciences |
+| 19 | Security |
+| 20 | Administrative Support |
+| 21 | Information Technologies |
+| 22 | Transportation |
+| 23 | Sales and Customer Service |
+
+
 h2. Embedded Structures
 
 All fields are strings, none are required.
