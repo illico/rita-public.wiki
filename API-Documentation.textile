@@ -15,7 +15,7 @@ h2. Call Summary
 * "Update Single Result":#update-record
   @POST@ @https://rita.illicohodes.com/<object>/<identifier>@
 * "Review":#review-distribution and "Confirm Distribution":#confirm-distribution
-  @GET@ @https://rita.illicohodes.com/job/<identifier>/distribute@
+  @POST@ @https://rita.illicohodes.com/job/<identifier>/review@
   @POST@ @https://rita.illicohodes.com/job/<identifier>/distribute@
 
 In the endpoint URLs, @identifier@ is the ID or slug of an object instance, @object@ represents one of the following:
@@ -198,8 +198,6 @@ h5. Sample Return Values
 
 h2. Distribution
 
-*Please Note:* This group of API calls is currently under development and will not respond.  This documentation section contains the planned sateless distribution API.
-
 h3(#review-distribution). Review Distribution
 
 <dl><dt>Method</dt><dd><code>POST</code><dt>URL</dt><dd><code>https://rita.illicohodes.com/job/identifier/review</code></dd>
@@ -208,19 +206,21 @@ Where @identifier@ is the ID of the Job record you wish to distribute.
 
 h4. Arguments
 
-* @company@ — the company to invoice; defaults to the company referenced by the job
-* @job@ — the identifier of the Job record you wish to distribute
+* @company@ — the company to invoice; defaults to the company referenced by the job and may be omitted for this call
 * @source@ — the identifier of a source you wish to distribute to; may be specified multiple times
+* @service@ — the identifier of a service you wish to include in your distribution; may be specified multiple times
 
 h4. Return Value
 
 <pre><code>{
     "success": true,
-    "quote": { ... }
+    "quote": { ... },
+    "companies": [ ... ]
 }</code></pre>
 
-Where the value of @quote@ is a populated, but un-saved Invoice instance.
+Where the value of @quote@ is a populated, but un-saved Invoice instance and @companies@ are a list of available billable companies as nested objects with two keys: @id@ and @name@.  (The company name is a translated string object.)
 
+If @result['quote']['company']@ is @null@ then a valid default company to bill could not be identified unambiguously, and the company identifier is *required* when confirming a distribution.  Best practice is to populate a list with the contents of @companies@, defaulting to @result['quote']['company']@ if set, and re-submitting (and re-displaying) the quote if the user changes their selection in order to incorporate any company-derived packages, discounts, taxes, or fees.
 
 h3(#confirm-distribution). Confirm Distribution
 
@@ -232,6 +232,7 @@ h4. Arguments
 
 Confirming distribution uses the same arguments as reviewing the distribution with the addition of the following:
 
+* @company@ — the identifier of the company to for billing; **required**
 * @reviewer@ — an e-mail address which will be asked to confirm the posting; may be specified multiple times
 * @cc@ — an e-mail address to copy the final invoice to; may be specified multiple times
 * @notes@ — any additional notes for this order, i.e. additional print sources, copywriting/translation notes, etc.
@@ -240,7 +241,8 @@ h4. Return Value
 
 <pre><code>{
     "success": true,
+    "message": "...",
     "invoice": { ... }
 }</code></pre>
 
-Where the value of @invoice@ is the populated Invoice instance you get with the same arguments to @review@, saved.
+Where the value of @invoice@ is the populated Invoice instance you get with the same arguments to @review@, saved.  (Thus with an ID and @number@.)  The @message@ is a generic success message, or, in the event of an error, a descriptive message.  Additionally, in the event of an error, an @errors@ key will be provided mapping field names to their human-readable error messages.
