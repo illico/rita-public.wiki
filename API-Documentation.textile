@@ -250,6 +250,7 @@ Where the value of @invoice@ is the populated Invoice instance you get with the 
 h2(#invoices). Invoices
 
 h3. Retrieve Invoice PDF
+
 <dl><dt>Method</dt><dd><code>GET</code><dt>URL</dt><dd><code>https://rita.illicohodes.com/invoice/identifier/pdf</code></dd>
 
 Where @identifier@ is the ID of an invoice.  This call returns the PDF directly with appropriate @Content-Type@ and @Content-Disposition@ headers to identify the type and name of the file.
