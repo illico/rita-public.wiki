@@ -4,6 +4,8 @@ The RITA platform supports rich RSS feed import of job details.  The format can 
 
 _Really Simple Syndication_ or _Rich Site Summary_, [_RSS_](https://en.wikipedia.org/wiki/RSS) is an XML-based format for content distribution.  Typical use is for syndication of blog articles, iTunes Podcasts, or other regularly published information.  Using basic RSS feed structures allows us to gather basic information (job reference, title, basic description, and URL) before polling the provided URL for additional details.  If only providing a basic feed the job detail pages should be appropriately marked up (using CSS classes, HTML identifiers, or stable XPath references) for easier data portability.
 
+RSS should be UTF-8 encoded (and declared as such on the first line), text blocks should be CDATA-wrapped only where beneficial (descriptions which contain HTML entities where wrapping will increase readability and reduce size, etc.) and the resulting file should be served using Gzip compression to further reduce bandwidth costs and increase performance of the synchronization process.
+
 Basic RSS is structured like this:
 
 ```rss
