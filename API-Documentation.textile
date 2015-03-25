@@ -11,6 +11,8 @@ h2. Call Summary
   @GET@ @https://rita.illicohodes.com/<object>/<identifier>.json@
 * "Update Single Result":#update-record
   @POST@ @https://rita.illicohodes.com/<object>/<identifier>@
+* "Event Tracking":#event-tracking
+  @POST@ @https://rita.illicohodes.com/_track/<event>@
 
 In the endpoint URLs, @identifier@ is the ID or slug of an object instance, @object@ represents one of the following:
 
@@ -64,6 +66,48 @@ h5. Failure Message
 
 <pre><code>{"success": false, "reason": "invalid", "message": "..."}</code></pre>
 
+
+h3. Event Tracking
+
+<dl><dt>Method</dt><dd><code>POST</code><dt>URL</dt><dd><code>https://rita.illicohodes.com/_track/<event></code></dd>
+
+Where @event@ is one of:
+
+* @browse@ — A job offer has been presented in a listing, i.e. in search results.
+* @view@ — A potential applicant has viewed the offer.
+* @apply@ — an applicant has applied
+* @hire@ — a hire has been selected
+
+Submit the following @application/x-www-form-urlencoded@ data in the body of the @POST@:
+
+* @source@ — The identifier of the event source.  This will be assigned to your application or site.
+* @refer@ — An identifier or other tracking code to indicate the source of the applicant.  RITA allows companies to configure per-site tracking codes which will be passed along to the "job detail" link, typically within the ATS.
+* @job@ — The job identifier to associate the event with.
+
+Certain event types accept additional data, and you can provide arbitrary additional structured data by submitting JSON data in the @extra@ field.  This will be recorded along with the event.
+
+h5. "Browse" Events
+
+* @rank@ — Optional; if the job was presented in a ranked set of search results, what was the rank in the listing?
+
+h5. "View" Events
+
+These may be omitted if submitting the event via JavaScript in the applicant's browser.  (We can capture this directly in that situation.)
+
+* @remote@ — The IP address of the remote host that requested the job details.
+* @ua@ — The user agent string from the browser that requested the job details.
+
+
+
+
+
+h5. Success Message
+
+The only indication of success will be the HTTP return status of 200.  The body will be empty.
+
+h5. Failure Message
+
+<pre><code>{"success": false, "reason": "invalid", "message": "..."}</code></pre>
 
 
 h2. Record Interface
