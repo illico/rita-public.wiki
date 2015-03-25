@@ -80,7 +80,6 @@ Where @object@ is the name of a data class (i.e. @job@ or @source@) and @format@
 * @html@ — return the page of results as an HTML @<tbody>@ fragment
 * @csv@ — return the page of results as a comma separated values spreadsheet
 * @tab@ - return the page of results as a tab separated values spreadsheet
-* @pdf@ - return the page of results as a PDF
 
 h5. Global Arguments
 
@@ -188,63 +187,3 @@ h5. Sample Return Values
     "message": "...",
     "fields": { ... }
 }</code></pre>
-
-
-h2. Distribution
-
-h3(#review-distribution). Review Distribution
-
-<dl><dt>Method</dt><dd><code>POST</code><dt>URL</dt><dd><code>https://rita.illicohodes.com/job/identifier/review</code></dd>
-
-Where @identifier@ is the ID of the Job record you wish to distribute.
-
-h4. Arguments
-
-* @company@ — the company to invoice; defaults to the company referenced by the job and may be omitted for this call
-* @source@ — the identifier of a source you wish to distribute to; may be specified multiple times
-* @service@ — the identifier of a service you wish to include in your distribution; may be specified multiple times
-
-h4. Return Value
-
-<pre><code>{
-    "success": true,
-    "quote": { ... },
-    "companies": [ ... ]
-}</code></pre>
-
-Where the value of @quote@ is a populated, but un-saved Invoice instance and @companies@ are a list of available billable companies as nested objects with two keys: @id@ and @name@.  (The company name is a translated string object.)
-
-If @result['quote']['company']@ is @null@ then a valid default company to bill could not be identified unambiguously, and the company identifier is *required* when confirming a distribution.  Best practice is to populate a list with the contents of @companies@, defaulting to @result['quote']['company']@ if set, and re-submitting (and re-displaying) the quote if the user changes their selection in order to incorporate any company-derived packages, discounts, taxes, or fees.
-
-h3(#confirm-distribution). Confirm Distribution
-
-<dl><dt>Method</dt><dd><code>POST</code><dt>URL</dt><dd><code>https://rita.illicohodes.com/job/identifier/distribute</code></dd>
-
-Where @identifier@ is the ID of the Job record you wish to distribute.
-
-h4. Arguments
-
-Confirming distribution uses the same arguments as reviewing the distribution with the addition of the following:
-
-* @company@ — the identifier of the company to for billing; **required**
-* @reviewer@ — an e-mail address which will be asked to confirm the posting; may be specified multiple times
-* @cc@ — an e-mail address to copy the final invoice to; may be specified multiple times
-* @notes@ — any additional notes for this order, i.e. additional print sources, copywriting/translation notes, etc.
-
-h4. Return Value
-
-<pre><code>{
-    "success": true,
-    "message": "...",
-    "invoice": { ... }
-}</code></pre>
-
-Where the value of @invoice@ is the populated Invoice instance you get with the same arguments to @review@, saved.  (Thus with an ID and @number@.)  The @message@ is a generic success message, or, in the event of an error, a descriptive message.  Additionally, in the event of an error, an @errors@ key will be provided mapping field names to their human-readable error messages.
-
-h2(#invoices). Invoices
-
-h3. Retrieve Invoice PDF
-
-<dl><dt>Method</dt><dd><code>GET</code><dt>URL</dt><dd><code>https://rita.illicohodes.com/invoice/identifier/pdf</code></dd>
-
-Where @identifier@ is the ID of an invoice.  This call returns the PDF directly with appropriate @Content-Type@ and @Content-Disposition@ headers to identify the type and name of the file.
