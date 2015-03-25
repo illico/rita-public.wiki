@@ -153,7 +153,7 @@ Where @object@ is the name of a data class (i.e. @job@ or @source@), @identifier
 * @yaml@
 * @bencode@
 
-The return value will be your record in the desired format.  If the record can not be found you will be returned a 404 error.  If you are not authorized to view that record, you a 403 error will be returned.
+The return value will be your record in the desired format.  If the record can not be found you will be returned a 404 error.  If you are not authorized to view that record, a 403 error will be returned.
 
 
 h3(#update-record). Update Single Result
