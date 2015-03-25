@@ -75,14 +75,17 @@ Where @event@ is one of:
 
 * @browse@ — A job offer has been presented in a listing, i.e. in search results.
 * @view@ — A potential applicant has viewed the offer.
-* @apply@ — an applicant has applied
-* @hire@ — a hire has been selected
+* @apply@ — An applicant has applied.
+* @hire@ — A hire has been selected.
+* @subscribe@ — A potential applicant has subscribed to a job alert.
+* @share@ — A potential applicant has shared the job.
 
 Submit the following @application/x-www-form-urlencoded@ data in the body of the @POST@:
 
-* @source@ — The identifier of the event source.  This will be assigned to your application or site.
+* @source@ — The identifier of the event source.  This will be assigned to your application or site.  For sharing events, this would be the method of sharing.
 * @refer@ — An identifier or other tracking code to indicate the source of the applicant.  RITA allows companies to configure per-site tracking codes which will be passed along to the "job detail" link, typically within the ATS.
 * @job@ — The job identifier to associate the event with.
+* @session@ — Some form of identifier for the current user session or "visit".
 
 Certain event types accept additional data, and you can provide arbitrary additional structured data by submitting JSON data in the @extra@ field.  This will be recorded along with the event.
 
