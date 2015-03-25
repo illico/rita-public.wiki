@@ -25,7 +25,7 @@ Job records may be modified at any time without effecting previous orders.  Chan
 
 |_. Name |_. Type |_. Required |_. Editable |_. Description |
 | @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @reference@ | string | no | yes | A reference value provided by an ATS.  Used only for organization by users. |
+| @reference@ | string | *yes* | yes | A reference value provided by an ATS.  Used only for organization by users. |
 | @title@ | translated | *yes* | yes | The title of the job. As a minimum *both* English and French text must be supplied, even if one is simply a copy of the other. |
 | @description@ | translated | no | yes | The text of the job offer.  Supports Textile formatting: use asterisks for bullet points, asterisks around text for bold, etc. in addition to supporting HTML. |
 | @company@ | reference | *yes* | yes | A string ObjectID referencing the company the position is for.  Unrelated to invoicing. |
