@@ -5,18 +5,12 @@ h2. Call Summary
 
 * "Authenticate":#authenticate
   @POST@ @https://rita.illicohodes.com/account/authenticate@
-* "Search Records":#record-search
-  @GET@ @https://rita.illicohodes.com/object/index.json@
-  @GET@ @https://rita.illicohodes.com/object/index.html@
 * "Create Record":#create-record
   @POST@ @https://rita.illicohodes.com/<object>/@
 * "Retrieve Single Result":#load-record
   @GET@ @https://rita.illicohodes.com/<object>/<identifier>.json@
 * "Update Single Result":#update-record
   @POST@ @https://rita.illicohodes.com/<object>/<identifier>@
-* "Review":#review-distribution and "Confirm Distribution":#confirm-distribution
-  @POST@ @https://rita.illicohodes.com/job/<identifier>/review@
-  @POST@ @https://rita.illicohodes.com/job/<identifier>/distribute@
 
 In the endpoint URLs, @identifier@ is the ID or slug of an object instance, @object@ represents one of the following:
 
