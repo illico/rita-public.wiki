@@ -1,4 +1,4 @@
-This document outlines the data structures in use by the Rita platform, notably for use and interoperability with the published API.  The terms "record" and "object" may be used interchangeably.
+This document outlines the data structures in use by the Rita platform, notably for use and interoperability with the published API.  The terms "record", "object", and "document" may be used interchangeably.
 
 h2. Datatypes
 
@@ -18,101 +18,6 @@ h3. Complex Datatypes
 * *References* to other records are stored as a string ObjectID, as per @id@ fields.
 
 h2. Record Structures
-
-h3. Company
-
-Company objects can represent isolated organizations as well as trees of companies with their divisional structure.  Company objects may also store per-source configuration settings as well as per-source tracking codes.
-
-|_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @name@ | translated | *yes* | yes | The name of the organization. |
-| @parent@ | reference | no | *no* | The ID of the parent organization.  Currently only Rita support staff can associate companies in this way. |
-| @enabled@ | boolean | n/a | yes | Allow this organization to be shown and selected in non-checkout drop-down lists, i.e. when a user is creating a new job record.  *Default:* True |
-| @invoiceable@ | boolean | n/a | yes | Allow this organization to be shown and selected for invoicing during checkout. |
-| @address@ | mapping | no | yes | Physical address of this organization.  See the "Addresses" item under the "Embedded Structures" heading for details. |
-| @creator@ | reference | no | *no* | An ObjectID string representing the user account that is the "owner" of this record, i.e. the "principal contact".  Rita support staff are the only ones that can re-assign the principal contact.  *Default:* the active user during record creation. |
-| @contact@ | mapping | no | yes | Information specific to the principal contact that is publicly visible.  See the "Contacts" item under the "Embedded Structures" heading for details. |
-| @invoice@ | list | no | yes | A list of strings representing e-mail addresses to forward invoices to.  Note that the active user will receive a copy of an order automatically and additional addresses can be specified during checkout. |
-| @site@ | string | no | yes | The primary landing page URL for the organization. |
-| @principal_reviewer@ | boolean | no | yes | Always have the principal contact (record owner) review orders prior to submission.  *Default:* False |
-| @settings@ | mapping | no | yes | A mapping of source ObjectIDs to a sub-mapping of arbitrary key/value string data to associate with the source.  Used to store data like Jobboom company IDs. |
-| @tracking@ | mapping | no | yes | A mapping of source ObjectIDs to a sub-mapping of arbitrary key/value string data to add to the query string of a job's URL on a per-source basis. |
-| @modified@ | datetime | no | *no* | The last modification date for this record. |
-
-
-h3. User
-
-|_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @username@ | string | *yes* | *no* | The user's username; may only contain upper- or lower-case letters, underscores, periods, and hyphens. |
-| @email@ | string | *yes* | yes | The user's e-mail address. |
-| @password@ | string | no | yes | The password for the user.  *Note:* this field is write-only; it will never be returned in serialized data. |
-| @otp@ | list | no | yes | A list of strings representing Yubikey OTP identities; used for enhanced security. |
-| @language@ | string | no | yes | The user's preferred language code, i.e. "en", "fr", etc. |
-| @title@ | string | no | yes | The user's job title. |
-| @company@ | string | no | yes | The name of the company the user works for. |
-| @address@ | mapping | no | yes | Physical address of this user.  See the "Addresses" item under the "Embedded Structures" heading for details. |
-| @phone@ | string | no | yes | The user's phone number. |
-| @fax@ | string | no | yes | The user's fax number. |
-| @site@ | string | no | yes | The user's website address.  If defined, must be a valid URL. |
-| @companies@ | list | no | no | A list of string ObjectIDs representing the companies this user has been granted access to. |
-| @modified@ | datetime | no | *no* | The last modification date for this record. |
-
-
-h3. Invoice
-
-Invoice objects are immutable; the @state@ value is the only one that can change, and it only changes in response to user action (order review) or Illico staff actions (acceptance, completion, etc.)
-
-No value of an invoice is editable.  Invoice records are generated for you.
-
-|_. Name |_. Type |_. Description |
-| @id@ | string | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @company@ | reference | A string ObjectID referencing the invoiced company. |
-| @creator@ | reference | A string ObjectId referencing the user who placed the order. |
-| @reviewers@ | list | A list of string e-mail addresses who are e-mailed to confirm the order. |
-| @cc@ | list | A list of string e-mail addresses who are sent a copy of the final invoice upon approval by Illico staff. |
-| @items@ | list | A list of mappings representing individual line items.  See below. |
-| @total@ | float | The total value of the invoice. |
-| @state@ | string | The state of the invoice.  A three-letter code, see below for the possible values. |
-| @modified@ | datetime | The last modification date for this record. |
-
-
-h4. Line Items
-
-The mapping structure will vary from line item to line item.  All line item mappings may contain the following values:
-
-|_. Name |_. Type |_. Description |
-| @kind@ | string | Always present.  Identifies the type of line item being serialized. |
-| @taxable@ | boolean | Does this line item contribute towards taxation? |
-| @price@ | float | The value of the line item. |
-| @note@ | string | A textual description of the line item; generally the name of the applied package.  |
-| @discount@ | reference | A string ObjectID reference to a Package that was used during order processing. |
-
-Specific line item types may specify additional values.
-
-|_. Kind |_. Name |_. Type |_. Description |
-| @job@ | @job@ | reference | A string ObjectID reference to the Job that was distributed. |
-| @supplier@ | @supplier@ | reference | A string ObjectID reference to a Supplier (source) being used for distribution. |
-| @supplier@ | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the supplier. |
-| @service@ | @service@ | reference | A string ObjectID reference to a Service that was selected during checkout.  I.e. translation services. |
-| @service@ | @options@ | mapping | A mapping of generic key/value strings representing options or settings specific to the service. |
-| @charge@ | @label@ | string | The name of a fixed charge. |
-| @charge@ | @rate@ | float | If present, the percentage rate of a fixed charge. |
-| @tax@ | @tax@ | string | The name and governmental registration information for a tax applied to the order. |
-| @tax@ | @rate@ | float | The percentage rate of the tax. |
-
-h4. States
-
-An invoice may be in one of the following states:
-
-* @inc@ - incomplete; the order has yet to be reviewed by a reviewer.  If no reviewers are specified invoices skip this step and automatically proceed to the next step.
-* @pen@ - pending; the order has been submitted without reviewers or the reviewers have approved the order.  The order is now waiting for Illico staff to approve before continuing.
-* @acc@ - accepted; transitioning to this state will send the invoice e-mails and e-mails to distributors related to the order.
-* @com@ - complete; distribution has been completed.
-* @pai@ - paid; currently unused.  For future development of online payment processing.
-* @voi@ - void; the order has been voided by Illico staff.
-* @nul@ - hidden; the order has been voided and hidden by Illico staff.  This usually represents an order that required modification before being further processed.
-
 
 h3. Job
 
@@ -144,87 +49,6 @@ The role of a job may be one of the following values:
 * @i@ - Internship
 
 
-h3. Package
-
-|_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @title@ | translated | *yes* | yes | The title of this discount package. |
-| @description@ | translated | no | yes | A longer form description for the package. |
-| @notes@ | string | no | yes | Arbitrary staff notes for the given package. |
-| @allowed@ | list | no | yes | A list of references to Company objects; the companies (or divisions) this package applies to. |
-| @supplier@ | list | no | yes | A list of references to Supplier objects; the suppliers this package applies to. |
-| @kind@ | string | no | yes | One of @m@ for money/dollar value, @u@ for uses, @d@ for days of distribution, or @l@ for unlimited uses. |
-| @amount@ | float | no | yes | The dollar value, uses, or number of days of distribution remaining in the package's balance. |
-| @discount@ | float | no | yes | Dollar value or percentage adjustment.  See @discount_kind@ to determine type. |
-| @discount_kind@ | float | no | yes | One of @-@ for dollar value discount, @%@ for percentage discount, or @=@ for explicitly set price. |
-| @published@ | datetime | no | yes | The date this discount becomes active. |
-| @retracted@ | datetime | no | yes | The date this discount expires. |
-| @creator@ | reference | n/a | *no* | The user who created this discount object. |
-| @modified@ | datetime | no | *no* | The last modification date for this record. |
-
-
-h3. Supplier (Source)
-
-|_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @name@ | translated | *yes* | yes | The name of the source. |
-| @description@ | translated | no | yes | A longer form description for the source; automatically split on the first paragraph for listings. |
-| @site@ | string | no | yes | A URL representing the source's primary website. |
-| @tags@ | list | no | yes | A list of strings that are used to assist in quick searches. |
-| @locations@ | list | no | yes | A list of location references. |
-| @kind@ | int | no | yes | The primary type of supplier.  See below for possible values. |
-| @categories@ | list | no | yes | A list of category integers for the supplier.  See below for possible values. |
-| @price@ | float | no | yes | The price when choosing this supplier for distribution. |
-| @fee@ | boolean | no | yes | Does this supplier have a typing fee? |
-| @destination@ | list | no | yes | A list of strings representing the e-mail addresses to forward distribution requests to when an order is accepted. |
-| @dayas@ | int | no | yes | The number of days the posting will be active. |
-| @published@ | datetime | no | yes | The date this discount becomes active. |
-| @retracted@ | datetime | no | yes | The date this discount expires. |
-| @creator@ | reference | n/a | *no* | The user who created this discount object. |
-| @modified@ | datetime | no | *no* | The last modification date for this record. |
-
-h4. Types
-
-|_. ID |_. Label |
-| 0 | General |
-| 1 | Specialized |
-| 2 | Professional Association |
-| 3 | University |
-| 4 | Other Services |
-| 5 | Equal Opportunity Sites |
-| 6 | Social Media |
-| 7 | Pay-Per-Click |
-| 8 | Print |
-
-h4. Categories
-
-|_. ID |_. Label |
-| 0 | Procurement / Logistics / Purchasing |
-| 1 | Art and Culture |
-| 2 | Quality Control / Continuous Improvement |
-| 3 | Insurance |
-| 4 | Communication |
-| 5 | Construction / Operations / Handling |
-| 6 | Law |
-| 7 | Education |
-| 8 | Environmental |
-| 9 | Management |
-| 10 | Finance and Accounting |
-| 11 | Engineering |
-| 12 | Marketing |
-| 13 | Trades |
-| 14 | Pharmaceutical |
-| 15 | Human Resources |
-| 16 | Tourism / Hotel / Restaurant Services |
-| 17 | Health and Social Services |
-| 18 | Sciences |
-| 19 | Security |
-| 20 | Administrative Support |
-| 21 | Information Technologies |
-| 22 | Transportation |
-| 23 | Sales and Customer Service |
-
-
 h2. Embedded Structures
 
 All fields are strings, none are required.
@@ -237,12 +61,3 @@ h3. Addresses
 | @region@ | Province/state name or abbreviation. |
 | @country@ | Country name. |
 | @postal@ | Postal or ZIP code. |
-
-
-h3. Contacts
-
-|_. Name |_. Description |
-| @name@ | The contact's full name.  *Maximum length:* 128 bytes. |
-| @title@ | The contact's job title, i.e. "Head of Recruitment".  *Maximum length:* 128 bytes. |
-| @phone@ | The contact's phone number.  *Maximum length:* 64 bytes. |
-| @email@ | If assigned must be a valid e-mail address. |
