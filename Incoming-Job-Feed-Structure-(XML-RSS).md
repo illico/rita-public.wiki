@@ -12,8 +12,8 @@ Basic RSS is structured like this:
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:job="https://rita.illicohodes.com/job-rss/1.0">
     <channel>
-        <title>Jobs at Your Company Here</title>
-        <link>http://yourcompany.com</link>
+        <title>Jobs at Your Company Here [or Jobs for your Source]</title>
+        <link>http://example.com</link>
         <description>Job Opportunities</description>
         <language>en-US</language>
         <pubDate>Mon, 19 Jan 2015 07:08:42 GMT</pubDate>
@@ -47,6 +47,16 @@ Note that CDATA usage is optional.  It is recommended for links containing multi
 ## RITA-Specific RSS Fields
 
 To save the time (and server stress) needed to poll each job returned by a feed for additional details, such details can be provided within the feed itself.  Each `<item>` benefits from the following additional tags:
+
+### Company Information
+
+If a feed contains jobs for multiple companies, the identifying the company is required:
+
+* `<job:company>` — The name of the company.
+
+If the company has a logo available, the following may be optionally supplied:
+
+* `<job:logo>` — The URL to the logo to use for this organization.
 
 ### Job Offer Duration
 
