@@ -39,6 +39,7 @@ Job records may be modified at any time without affecting previous orders.  Chan
 | @retracted@ | datetime | no | yes | The date after which the Job is no longer available for selection or distribution. |
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
 
+
 h4. Roles
 
 The role of a job may be one of the following values:
@@ -49,6 +50,31 @@ The role of a job may be one of the following values:
 * @tf@ - Temporary, Full-Time
 * @s@ - Seasonal
 * @i@ - Internship
+
+
+h4. Example Record
+
+<pre><code>{
+	"id": "58227d62927cc6464fff0423",
+	"reference": "201645EX01",
+	"title": {"en": "Example Job", "fr": "Exemple de poste"},
+	"description": {
+		"en": "This is an example job description.",
+		"fr": "Il s’agit d’une description de poste d’exemple."
+	},
+	"company": "58227e4d927cc95d40527c16",
+	"address": {
+		"address": "123 Anywhere Place",
+		"city": "Sometown",
+		"region": "Québec",
+		"country": "Canada"
+	},
+	"role": "pf",
+	"site": {"en": "http://example.com/"},
+	"published": "2016-01-01 00:00:00",
+	"retracted": "2017-01-01 00:00:00"
+}</code></pre>
+
 
 
 h2. Embedded Structures
