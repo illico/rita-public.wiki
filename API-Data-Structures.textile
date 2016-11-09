@@ -148,3 +148,12 @@ h3. Addresses
 | @region@ | Province/state name or abbreviation. |
 | @country@ | Country name. |
 | @postal@ | Postal or ZIP code. |
+
+
+h3. Contact
+
+|_. Name |_. Description |
+| @name@ | The name of the contact. |
+| @title@ | The occupational title of the contact. |
+| @phone@ | The phone number of the contact. |
+| @email@ | The e-mail address of the contact. |
