@@ -71,7 +71,6 @@ h4. "Browse" Events
 |_. Name |_. Type |_. Required |_. Description |
 | @rank@ | integer | no | If the job was presented in a ranked set of search results, what was the rank in the listing? |
 
-* @rank@ — Optional; 
 
 h4. "View" Events
 
