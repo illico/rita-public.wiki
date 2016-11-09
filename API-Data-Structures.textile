@@ -42,6 +42,49 @@ Company records represent a unit of an organization and may be nested in an arbi
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
 
 
+h3. Event
+
+Events are flexible structures; individual types of event may define additional fields.
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID, generated when initially creating the record.  Includes the creation time of the record; sort on this to sort by creation. |
+| @kind@ | string | *yes* | *no* |  |
+| @title@ | translated | *yes* | yes | The title of the job. |
+| @description@ | translated | no | yes | The text of the job offer.  Supports Markdown formatting. |
+| @company@ | reference | *yes* | yes | An ObjectID referencing the company or division the position is for.  Unrelated to invoicing. |
+| @creator@ | reference | no | yes | An ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
+
+
+Where @event@ is one of:
+
+* @browse@ — A job offer has been presented in a listing, i.e. in search results.
+* @view@ — A potential applicant has viewed the offer.
+* @apply@ — An applicant has applied.
+* @hire@ — A hire has been selected.
+* @subscribe@ — A potential applicant has subscribed to a job alert.
+* @share@ — A potential applicant has shared the job.
+
+Submit the following @application/x-www-form-urlencoded@ data in the body of the @POST@:
+
+* @source@ — The identifier of the event source.  This will be assigned to your application or site.  For sharing events, this would be the method of sharing.
+* @refer@ — An identifier or other tracking code to indicate the source of the applicant.  RITA allows companies to configure per-site tracking codes which will be passed along to the "job detail" link, typically within the ATS.
+* @job@ — The job identifier to associate the event with.
+* @session@ — Some form of identifier for the current user session or "visit".
+
+Certain event types accept additional data, and you can provide arbitrary additional structured data by submitting JSON data in the @extra@ field.  This will be recorded along with the event.
+
+h5. "Browse" Events
+
+* @rank@ — Optional; if the job was presented in a ranked set of search results, what was the rank in the listing?
+
+h5. "View" Events
+
+These may be omitted if submitting the event via JavaScript in the applicant's browser.  (We can capture this directly in that situation.)
+
+* @remote@ — The IP address of the remote host that requested the job details.
+* @ua@ — The user agent string from the browser that requested the job details.
+
+
 h3. Job
 
 Job records may be modified at any time without affecting previous orders.  Changes are only _effective_ upon subsequent job distribution.
