@@ -21,6 +21,27 @@ h3. Complex Datatypes
 
 h2. Record Structures
 
+h3. Company
+
+Company records represent a unit of an organization and may be nested in an arbitrary tree (directed acyclic graph) structure.
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID, generated when initially creating the record.  Includes the creation time of the record; sort on this to sort by creation. |
+| @name@ | translated | *yes* | yes | The name of the organization. |
+| @description@ | translated | *yes* | yes | A short, single-paragraph description of the organization without formatting. |
+| @active@ | boolean | n/a | no | A flag indicating if the organization is currently accessible. |
+| @parent@ | reference | no | yes | An ObjectID referencing the company this is a division of. May be null. |
+| @naics@ | string | no | yes | A "North American Industry Classification System":http://www.census.gov/cgi-bin/sssd/naics/naicsrch?chart=2012 categorization for this organization. |
+| @invoiceable@ | boolean | no | yes | A flag representing if this organization may be the billing target for invoicing. |
+| @address@ | mapping | no | yes | Physical address of the location for this job. |
+| @contact@ | mapping | no | yes | Contact information for this organization. |
+| @invoice@ | array of strings | no | yes | One or more e-mail addresses to contact with copies of invoices directed at this organization. |
+| @payee@ | string | no | yes | The name of the default payee for the organization. |
+| @site@ | string | no | yes | The primary internet address for the organization. |
+| @domains@ | array of strings | no | yes | One or more domains to facilitate automatic account association. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+
 h3. Job
 
 Job records may be modified at any time without affecting previous orders.  Changes are only _effective_ upon subsequent job distribution.
@@ -74,7 +95,6 @@ h4. Example Record
 	"published": "2016-01-01 00:00:00",
 	"retracted": "2017-01-01 00:00:00"
 }</code></pre>
-
 
 
 h2. Embedded Structures
