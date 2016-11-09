@@ -17,24 +17,24 @@ h3. Complex Datatypes
 
 * *Date/time data*, all date/times are stored internally in UTC: GMT which does not participate in daylight savings.  In returned data date/times are encoded as a simple string of the @strftime@ format: @%Y-%m-%d %H:%M:%S@ (@YYYY-MM-DD hh:mm:ss@ with 24-hour time)
 * *Translated strings* are transmitted as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.
-* *References* to other records are stored as a string ObjectID, as per @id@ fields.
+* *References* to other records are stored as a 24-character hexadecimal string representation of an ObjectID, as per @id@ fields.
 
 h2. Record Structures
 
 h3. Job
 
-Job records may be modified at any time without effecting previous orders.  Changes are only _effective_ upon subsequent job distribution.
+Job records may be modified at any time without affecting previous orders.  Changes are only _effective_ upon subsequent job distribution.
 
 |_. Name |_. Type |_. Required |_. Editable |_. Description |
-| @id@ | string | n/a | *no* | An ObjectID string, generated when initially creating the record.  Includes the creation time of the record. |
-| @reference@ | string | *yes* | yes | A reference value provided by an ATS.  Used only for organization by users. |
-| @title@ | translated | *yes* | yes | The title of the job. As a minimum *both* English and French text must be supplied, even if one is simply a copy of the other. |
-| @description@ | translated | no | yes | The text of the job offer.  Supports Textile formatting: use asterisks for bullet points, asterisks around text for bold, etc. in addition to supporting HTML. |
-| @company@ | reference | *yes* | yes | A string ObjectID referencing the company the position is for.  Unrelated to invoicing. |
-| @creator@ | reference | no | yes | A string ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
+| @id@ | string | n/a | *no* | An ObjectID, generated when initially creating the record.  Includes the creation time of the record; sort on this to sort by creation. |
+| @reference@ | string | *yes* | yes | A reference value provided by an ATS.  Unique within an organization or division. |
+| @title@ | translated | *yes* | yes | The title of the job. |
+| @description@ | translated | no | yes | The text of the job offer.  Supports Markdown formatting. |
+| @company@ | reference | *yes* | yes | An ObjectID referencing the company or division the position is for.  Unrelated to invoicing. |
+| @creator@ | reference | no | yes | An ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
 | @address@ | mapping | no | yes | Physical address of the location for this job. |
 | @role@ | string | no | yes | The role the job offer represents.  A short string lookup field, see below for possible values. |
-| @site@ | translated | *yes* | yes | Per-language URLs to direct users to when looking for more details or to apply.  As per the title, both English and French values *must* be present. |
+| @site@ | translated | *yes* | yes | Per-language URLs to direct users to when looking for more details or to apply. |
 | @published@ | datetime | no | yes | The date after which the Job will become available for selection and distribution. |
 | @retracted@ | datetime | no | yes | The date after which the Job is no longer available for selection or distribution. |
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
