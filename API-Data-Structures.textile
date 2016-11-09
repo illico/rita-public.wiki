@@ -1,4 +1,4 @@
-This document outlines the data structures in use by the Rita platform, notably for use and interoperability with the published API.  The terms "record", "object", and "document" may be used interchangeably.
+This document outlines the data structures in use by the Rita platform, notably for use and interoperability with the published API.  The terms "record", "object", and "document" may be used interchangeably.  All data is transmitted with a BOM-free UTF-8 encoding using network (UNIX) newlines.
 
 h2. Datatypes
 
