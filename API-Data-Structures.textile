@@ -15,8 +15,8 @@ Some encoding formats (such as form encoding) may not support true nesting of st
 
 h3. Complex Datatypes
 
-* *Date/time data*, all date/times are stored internally in UTC: GMT which does not participate in daylight savings.  In returned data date/times are encoded as a simple string of the @strftime@ format: @%Y-%m-%d %H:%M:%S@
-* *Translated strings* are stored as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.  It is critical that if a language is missing that it is populated by duplicating a language value that has been specified.  E.g. if the job is only in French, the English text should be a copy of the French text.
+* *Date/time data*, all date/times are stored internally in UTC: GMT which does not participate in daylight savings.  In returned data date/times are encoded as a simple string of the @strftime@ format: @%Y-%m-%d %H:%M:%S@ (@YYYY-MM-DD hh:mm:ss@ with 24-hour time)
+* *Translated strings* are transmitted as a mapping of language code (e.g. @en@, @fr@, etc.) to language-specific string.
 * *References* to other records are stored as a string ObjectID, as per @id@ fields.
 
 h2. Record Structures
