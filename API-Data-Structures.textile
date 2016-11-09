@@ -28,7 +28,7 @@ Company records represent a unit of an organization and may be nested in an arbi
 |_. Name |_. Type |_. Required |_. Editable |_. Description |
 | @id@ | string | n/a | *no* | An ObjectID, generated when initially creating the record.  Includes the creation time of the record; sort on this to sort by creation. |
 | @name@ | translated | *yes* | yes | The name of the organization. |
-| @description@ | translated | *yes* | yes | A short, single-paragraph description of the organization without formatting. |
+| @description@ | translated | no | yes | A short, single-paragraph description of the organization without formatting. |
 | @active@ | boolean | n/a | no | A flag indicating if the organization is currently accessible. |
 | @parent@ | reference | no | yes | An ObjectID referencing the company this is a division of. May be null. |
 | @naics@ | string | no | yes | A "North American Industry Classification System":http://www.census.gov/cgi-bin/sssd/naics/naicsrch?chart=2012 categorization for this organization. |
