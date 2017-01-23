@@ -113,7 +113,7 @@ The role of a job may be one of the following values:
 * @i@ - Internship
 
 
-h4. Example Record
+h4. Example Record GET
 
 <pre><code>{
 	"id": "58227d62927cc6464fff0423",
@@ -131,10 +131,29 @@ h4. Example Record
 		"country": "Canada"
 	},
 	"role": "pf",
-	"site": {"en": "http://example.com/"},
+	"site": {"en": "http://example.com/", "fr": "http://example.com/"},
 	"published": "2016-01-01 00:00:00",
 	"retracted": "2017-01-01 00:00:00"
 }</code></pre>
+
+h4. Example Record POST
+
+<pre><code>
+reference=201645EX01
+title.en=Example Job
+title.fr=Exemple de poste
+description.en=This is an example job description.
+description.fr=Il s’agit d’une description de poste d’exemple.
+company=58227e4d927cc95d40527c16,
+address.address=123 Anywhere Place
+address.city=Sometown
+address.region=Québec
+address.country=Canada
+role=pf
+site.en=http://example.com/
+site.fr=http://example.com/
+published=2016-01-01 00:00:00
+retracted=2017-01-01 00:00:00</code></pre>
 
 
 h2. Embedded Structures
