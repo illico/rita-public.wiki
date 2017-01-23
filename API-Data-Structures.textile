@@ -95,6 +95,7 @@ Job records may be modified at any time without affecting previous orders.  Chan
 | @address@ | mapping | no | yes | Physical address of the location for this job. |
 | @role@ | string | no | yes | The role the job offer represents.  A short string lookup field, see below for possible values. |
 | @site@ | translated | *yes* | yes | Per-language URLs to direct users to when looking for more details or to apply. |
+| @positions@ | integer | no | yes | The number of positions available with this description; defaults to 1. |
 | @published@ | datetime | no | yes | The date after which the Job will become available for selection and distribution. |
 | @retracted@ | datetime | no | yes | The date after which the Job is no longer available for selection or distribution. |
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
