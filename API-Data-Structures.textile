@@ -21,6 +21,28 @@ h3. Complex Datatypes
 
 h2. Record Structures
 
+h3. Account
+
+Account objects managed by integrations represent individual entities placing distribution requests or orders. They may be associated and authorized to distribute jobs from multiple individual organizations or companies.
+
+|_. Name |_. Type |_. Required |_. Editable |_. Description |
+| @id@ | string | n/a | *no* | An ObjectID, generated when initially creating the record.  Includes the creation time of the record; sort on this to sort by creation. |
+| @name@ | string | *yes* | yes | The full name of the user. |
+| @email@ | string | *yes* | yes | The primary e-mail address of the user, acts as "username". |
+| @company@ | array of strings | yes | yes | One or more company IDs to associate the user with. |
+| @title@ | string | no | yes | The user's job title. |
+| @phone@ | string | no | yes | The user's phone number. |
+| @fax@ | string | no | yes | The user's fax number. |
+| @site@ | string | no | yes | A user's profile link. |
+| @language@ | string | no | yes | Either `en` or `fr`, default can be customized per integration. |
+| @timezone@ | string | no | yes | Timezone for presentation purposes. Defaults to `Canada/Pacific`. Default can be customized. |
+| @formats@ | string | no | yes | Number format representation, either `CA` or `US`. Default can be customized. |
+| @currency@ | string | no | yes | Presentation currency, defaults to `CAD`. May also be `USD`, `EUR`, `AUS`, or `SEK`. Default can be customized. |
+| @address@ | mapping | no | yes | Physical address for this user. |
+| @seen@ | datetime | no | *no* | The last time the user authenticated. |
+| @modified@ | datetime | no | *no* | The last modification date for this record. |
+
+
 h3. Company
 
 Company records represent a unit of an organization and may be nested in an arbitrary tree (directed acyclic graph) structure.
