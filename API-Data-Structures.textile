@@ -34,10 +34,10 @@ Account objects managed by integrations represent individual entities placing di
 | @phone@ | string | no | yes | The user's phone number. |
 | @fax@ | string | no | yes | The user's fax number. |
 | @site@ | string | no | yes | A user's profile link. |
-| @language@ | string | no | yes | Either `en` or `fr`, default can be customized per integration. |
-| @timezone@ | string | no | yes | Timezone for presentation purposes. Defaults to `Canada/Pacific`. Default can be customized. |
-| @formats@ | string | no | yes | Number format representation, either `CA` or `US`. Default can be customized. |
-| @currency@ | string | no | yes | Presentation currency, defaults to `CAD`. May also be `USD`, `EUR`, `AUS`, or `SEK`. Default can be customized. |
+| @language@ | string | no | yes | Either @en@ or @fr@, default can be customized per integration. |
+| @timezone@ | string | no | yes | Timezone for presentation purposes. Defaults to @Canada/Pacific@. Default can be customized. |
+| @formats@ | string | no | yes | Number format representation, either @CA@ or @US@. Default can be customized. |
+| @currency@ | string | no | yes | Presentation currency, defaults to @CAD@. May also be @USD@, @EUR@, @AUS@, or @SEK@. Default can be customized. |
 | @address@ | mapping | no | yes | Physical address for this user. |
 | @seen@ | datetime | no | *no* | The last time the user authenticated. |
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
