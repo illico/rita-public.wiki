@@ -86,6 +86,7 @@ h4. Event Kinds
 * @hire@ — A hire has been selected.
 * @subscribe@ — A potential applicant has subscribed to a job alert.
 * @share@ — A potential applicant has shared the job.
+* @cancelled@ — The posting has been cancelled by the recruiter.
 
 
 h4. "Browse" Events
