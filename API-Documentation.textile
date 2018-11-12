@@ -1,4 +1,4 @@
-bq. This is the deprecated version 1 interface. Please "contact Cegid":mailto:rita@illicohodes.com for information regarding version 2 integrations. This documentation will be removed Q1/Q2 2017.
+bq. This is the deprecated version 1 interface. Please "contact Cegid":mailto:rita@illicohodes.com for information regarding version 2 integrations. (The update primarily revolves around use of an HMAC Authentication header instead of relying on cookie-aware sessions.)
 
 The Rita API requires a cookie-aware stateful client able to submit standard HTTP forms and parse the JSON data returned.  The Python "Requests":http://www.python-requests.org/en/latest/ library meets these requirements.  The default transfer encoding is @UTF-8@.
 
