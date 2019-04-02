@@ -1,5 +1,7 @@
 Individual integrations may be given the ability to generate time-limited Single Sign-On (SSO) links for directing the user at the platform. Generally, each integration will only be able to generate valid links for users authorized for that integration.  (Being provided the ability to generate SSO links does not permit SSO as any user.)  Each link is independently signed by the requesting application, requiring no coordination (API calls) with RITA itself.
 
+An example implementation of link generation is available in the [command-line API example](https://gist.github.com/amcgregor/131c421b494d962b170d280d9c9de330#file-rita-py-L120-L138).  Notice how the data for signing is prepared in the `canon` variable and how the final URL is constructed.
+
 SSO links take the form:
 
     $BASE/sso/$UID/$SIG?date=$DT
@@ -18,6 +20,8 @@ Where:
 A full example SSO link would be:
 
     http://stage.rita.illicohodes.com/integration/technomedia/sso/582386f92ced1814979eabc5/061e3c557a76f7304d82b4a6c0c2942ea14b4bfc938fa62f6670ac21990b0cf3?date=2017-02-03-18-46
+
+Visiting the above link (which was generated more than a year ago) will, as expected, not succeed.
 
 
 ### Optional Parameters
