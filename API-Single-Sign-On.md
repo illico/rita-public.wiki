@@ -11,7 +11,7 @@ Where:
 * `$BASE` represents the endpoint base, e.g. one of: (replacing $NAME with the "short name" of your integration, e.g. `cvm`, `technomedia`, …)
    
    Production: `https://rita.illicohodes.com/integration/$NAME`  
-   Staging: `https://stage.rita.illicohodes.com/integration/$NAME`
+   Staging: `https://rita-stage.illicohodes.com/integration/$NAME`
 
 * `$UID` represents the BSON ObjectId for the target user.
 
@@ -19,7 +19,7 @@ Where:
 
 A full example SSO link would be:
 
-    http://stage.rita.illicohodes.com/integration/technomedia/sso/582386f92ced1814979eabc5/061e3c557a76f7304d82b4a6c0c2942ea14b4bfc938fa62f6670ac21990b0cf3?date=2017-02-03-18-46
+    http://rita-stage.illicohodes.com/integration/technomedia/sso/582386f92ced1814979eabc5/061e3c557a76f7304d82b4a6c0c2942ea14b4bfc938fa62f6670ac21990b0cf3?date=2017-02-03-18-46
 
 Visiting the above link (which was generated more than a year ago) will, as expected, not succeed.
 
