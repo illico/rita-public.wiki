@@ -114,6 +114,7 @@ Job records may be modified at any time without affecting previous orders.  Chan
 | @title@ | translated | *yes* | yes | The title of the job. |
 | @description@ | translated | no | yes | The text of the job offer.  Supports Markdown formatting. |
 | @company@ | reference | *yes* | yes | An ObjectID referencing the company or division the position is for.  Unrelated to invoicing. |
+| @category@ | string | *no* | yes | A string category identifier from the ISCO (International Standard Classification of Occupations) list. |
 | @creator@ | reference | no | yes | An ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
 | @address@ | mapping | no | yes | Physical address of the location for this job. |
 | @role@ | string | no | yes | The role the job offer represents.  A short string lookup field, see below for possible values. |
