@@ -1,1 +1,1 @@
-Welcome to the rita-public wiki!
+Please note that this documentation may be stale. Updated versions are being prepared within the CEGID CTM DevOps Wiki.
