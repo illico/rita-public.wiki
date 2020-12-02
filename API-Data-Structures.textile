@@ -118,8 +118,10 @@ Job records may be modified at any time without affecting previous orders.  Chan
 | @creator@ | reference | no | yes | An ObjectID referencing the user who created the record.  If null the job was imported from an ATS wrap. |
 | @address@ | mapping | no | yes | Physical address of the location for this job. |
 | @role@ | string | no | yes | The role the job offer represents.  A short string lookup field, see below for possible values. |
+| @sensitive@ | boolean | no | yes | If this represents a job that should not be publicly associated with the controlling organization. |
 | @site@ | translated | *yes* | yes | Per-language URLs to direct users to when looking for more details or to apply. |
 | @positions@ | integer | no | yes | The number of positions available with this description; defaults to 1. |
+| @immutable@ | boolean | no | yes | Indicate that a job may **NOT** be updated/replaced by automation. |
 | @published@ | datetime | no | yes | The date after which the Job will become available for selection and distribution. |
 | @retracted@ | datetime | no | yes | The date after which the Job is no longer available for selection or distribution. |
 | @modified@ | datetime | no | *no* | The last modification date for this record. |
